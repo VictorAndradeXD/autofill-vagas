@@ -112,6 +112,11 @@ async function main() {
     const sw = connect(worker.webSocketDebuggerUrl);
     sockets.push(sw);
     await sw.opened;
+    // O alvo do worker aparece antes de o Chrome expor a API "chrome" nele.
+    for (let i = 0; i < 40; i += 1) {
+      if (await sw.eval(`typeof chrome !== 'undefined' && !!chrome.storage && typeof avT === 'function'`)) break;
+      await sleep(250);
+    }
     await sw.eval(`chrome.storage.sync.set(${JSON.stringify(PROFILE)})`);
 
     const page = await (await fetch(`${devtools}/json/new?${topUrl}`, { method: 'PUT' })).json();
@@ -160,6 +165,44 @@ async function main() {
     await sleep(4300);
     assert.equal(await sw.eval(`chrome.action.getBadgeText({ tabId: ${out.tabId} })`), '');
     console.log('✔ badge some depois de 4 s');
+
+    const menuTitle = await sw.eval(`avT('menuInsert', [avT('fieldEmail')])`);
+    assert.ok(menuTitle && !menuTitle.includes('menuInsert') && !menuTitle.includes('$'), `menu sem tradução: "${menuTitle}"`);
+
+    const popupUrl = `chrome-extension://${extId}/popup.html`;
+    await sw.eval(`chrome.tabs.create({ url: ${JSON.stringify(popupUrl)} }).then(() => true)`);
+    let popupTarget;
+    for (let i = 0; i < 40 && !popupTarget; i += 1) {
+      popupTarget = (await (await fetch(`${devtools}/json/list`)).json()).find((t) => t.type === 'page' && t.url === popupUrl);
+      if (!popupTarget) await sleep(250);
+    }
+    assert.ok(popupTarget, 'aba do popup não abriu');
+    const popup = connect(popupTarget.webSocketDebuggerUrl);
+    sockets.push(popup);
+    await popup.opened;
+    let where = '';
+    for (let i = 0; i < 40; i += 1) {
+      where = await popup.eval(`location.href + ' ' + document.readyState + ' ' + document.querySelectorAll('#fields label').length`)
+        .catch((err) => err.message); // a aba pode estar no meio da navegação
+      if (where === `${popupUrl} complete 9`) break;
+      await sleep(250);
+    }
+    assert.equal(where, `${popupUrl} complete 9`, 'popup não terminou de carregar');
+    const ui = await popup.eval(`({
+        locale: chrome.i18n.getUILanguage(),
+        lang: document.documentElement.lang,
+        expectedLang: chrome.i18n.getMessage('htmlLang'),
+        untranslated: [...document.querySelectorAll('[data-i18n]')]
+          .filter((el) => !el.textContent || el.textContent !== chrome.i18n.getMessage(el.dataset.i18n))
+          .map((el) => el.dataset.i18n),
+        labels: [...document.querySelectorAll('#fields label')].map((l) => l.firstChild.textContent),
+        button: document.querySelector('#fill').textContent,
+      })`);
+    assert.deepEqual(ui.untranslated, [], 'elementos do popup sem tradução');
+    assert.equal(ui.lang, ui.expectedLang);
+    assert.equal(ui.labels.length, 9);
+    assert.ok(ui.labels.every((l) => l && !l.startsWith('field')), `rótulos sem tradução: ${ui.labels}`);
+    console.log(`✔ popup traduzido (Chrome em ${ui.locale}): "${ui.button}", menu "${menuTitle}"`);
   } finally {
     sockets.forEach((s) => s.close());
     chrome.kill();

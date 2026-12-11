@@ -1,0 +1,77 @@
+{
+  "extDescription": {
+    "message": "Fills job application forms (Greenhouse, Lever, Workday...) with your details in one click. Everything stays local.",
+    "description": "Extension description in Chrome and on the Chrome Web Store (max. 132 characters)."
+  },
+  "htmlLang": {
+    "message": "en",
+    "description": "BCP 47 code of this translation's language, used in the popup's lang attribute."
+  },
+  "fillPage": {
+    "message": "Fill this page",
+    "description": "Main popup button and keyboard shortcut name."
+  },
+  "statusFilling": {
+    "message": "Filling…",
+    "description": "Status while filling runs."
+  },
+  "statusFilledOne": {
+    "message": "1 field filled",
+    "description": "Status when exactly one field was filled."
+  },
+  "statusFilledMany": {
+    "message": "$COUNT$ fields filled",
+    "description": "Status when two or more fields were filled.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "9" }
+    }
+  },
+  "statusNoneFound": {
+    "message": "No fields recognized. Right-click a field instead.",
+    "description": "Status when no field on the page was recognized."
+  },
+  "statusError": {
+    "message": "Can't access this page (e.g. chrome:// pages or the Chrome Web Store).",
+    "description": "Status when Chrome doesn't let the extension run on the page."
+  },
+  "profileTitle": {
+    "message": "My details",
+    "description": "Title of the collapsible section with the profile form."
+  },
+  "overwrite": {
+    "message": "Overwrite fields that already have a value",
+    "description": "Checkbox: replace values the page already has."
+  },
+  "save": {
+    "message": "Save",
+    "description": "Button that saves the profile."
+  },
+  "saved": {
+    "message": "Saved ✓",
+    "description": "Short confirmation after saving."
+  },
+  "hintShortcut": {
+    "message": "Shortcut:",
+    "description": "Popup footer, before the shortcut key."
+  },
+  "hintRightClick": {
+    "message": "Right-click a field → Autofill Vagas",
+    "description": "Popup footer: how to use the context menu."
+  },
+  "menuInsert": {
+    "message": "Insert $FIELD$",
+    "description": "Right-click menu item that inserts a detail into the field.",
+    "placeholders": {
+      "field": { "content": "$1", "example": "Email" }
+    }
+  },
+  "fieldNome": { "message": "Full name", "description": "Field label: full name." },
+  "fieldEmail": { "message": "Email", "description": "Field label: email." },
+  "fieldTelefone": { "message": "Phone", "description": "Field label: phone number." },
+  "fieldLinkedin": { "message": "LinkedIn", "description": "Field label: LinkedIn URL." },
+  "fieldGithub": { "message": "GitHub", "description": "Field label: GitHub URL." },
+  "fieldSite": { "message": "Website", "description": "Field label: personal website or portfolio." },
+  "fieldCidade": { "message": "City", "description": "Field label: city." },
+  "fieldLocalizacao": { "message": "Location", "description": "Field label: free-form location, e.g. \"Austin, TX\"." },
+  "fieldPais": { "message": "Country", "description": "Field label: country." }
+}

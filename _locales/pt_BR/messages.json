@@ -1,0 +1,77 @@
+{
+  "extDescription": {
+    "message": "Preenche formulários de candidatura a vagas (Greenhouse, Lever, Gupy...) com os seus dados. Tudo local.",
+    "description": "Descrição da extensão no Chrome e na Chrome Web Store (máx. 132 caracteres)."
+  },
+  "htmlLang": {
+    "message": "pt-BR",
+    "description": "Código BCP 47 do idioma desta tradução, usado no atributo lang do popup."
+  },
+  "fillPage": {
+    "message": "Preencher esta página",
+    "description": "Botão principal do popup e nome do atalho de teclado."
+  },
+  "statusFilling": {
+    "message": "Preenchendo…",
+    "description": "Status enquanto o preenchimento roda."
+  },
+  "statusFilledOne": {
+    "message": "1 campo preenchido",
+    "description": "Status quando exatamente um campo foi preenchido."
+  },
+  "statusFilledMany": {
+    "message": "$COUNT$ campos preenchidos",
+    "description": "Status quando dois ou mais campos foram preenchidos.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "9" }
+    }
+  },
+  "statusNoneFound": {
+    "message": "Nenhum campo reconhecido. Use o botão direito no campo.",
+    "description": "Status quando nenhum campo da página foi reconhecido."
+  },
+  "statusError": {
+    "message": "Não foi possível acessar esta página (ex.: chrome:// ou Chrome Web Store).",
+    "description": "Status quando o Chrome não deixa a extensão rodar na página."
+  },
+  "profileTitle": {
+    "message": "Meus dados",
+    "description": "Título da seção recolhível com o formulário do perfil."
+  },
+  "overwrite": {
+    "message": "Sobrescrever campos já preenchidos",
+    "description": "Caixa de seleção: substituir valores que a página já tem."
+  },
+  "save": {
+    "message": "Salvar",
+    "description": "Botão que salva o perfil."
+  },
+  "saved": {
+    "message": "Salvo ✓",
+    "description": "Confirmação rápida depois de salvar."
+  },
+  "hintShortcut": {
+    "message": "Atalho:",
+    "description": "Rodapé do popup, antes da tecla de atalho."
+  },
+  "hintRightClick": {
+    "message": "Botão direito num campo → Autofill Vagas",
+    "description": "Rodapé do popup: como usar o menu de contexto."
+  },
+  "menuInsert": {
+    "message": "Inserir $FIELD$",
+    "description": "Item do menu de botão direito que insere um dado no campo.",
+    "placeholders": {
+      "field": { "content": "$1", "example": "E-mail" }
+    }
+  },
+  "fieldNome": { "message": "Nome", "description": "Rótulo do campo: nome completo." },
+  "fieldEmail": { "message": "E-mail", "description": "Rótulo do campo: e-mail." },
+  "fieldTelefone": { "message": "Telefone", "description": "Rótulo do campo: telefone." },
+  "fieldLinkedin": { "message": "LinkedIn", "description": "Rótulo do campo: URL do LinkedIn." },
+  "fieldGithub": { "message": "GitHub", "description": "Rótulo do campo: URL do GitHub." },
+  "fieldSite": { "message": "Site", "description": "Rótulo do campo: site pessoal ou portfólio." },
+  "fieldCidade": { "message": "Cidade", "description": "Rótulo do campo: cidade." },
+  "fieldLocalizacao": { "message": "Localização", "description": "Rótulo do campo: localização livre, ex.: \"São Paulo, SP\"." },
+  "fieldPais": { "message": "País", "description": "Rótulo do campo: país." }
+}

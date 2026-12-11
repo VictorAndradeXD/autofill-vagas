@@ -6,13 +6,19 @@ function setStatus(text, kind = '') {
   el.className = kind;
 }
 
+/* Textos fixos do popup.html: cada elemento com data-i18n recebe a mensagem. */
+function translatePage() {
+  document.documentElement.lang = avT('htmlLang');
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = avT(el.dataset.i18n);
+}
+
 function renderFields(profile) {
   const container = $('#fields');
   container.replaceChildren();
   for (const field of AV_FIELDS) {
     const label = document.createElement('label');
     label.className = 'field';
-    label.textContent = field.label;
+    label.textContent = avT(field.msg);
     const input = document.createElement('input');
     input.type = field.type || 'text';
     input.name = field.key;
@@ -27,16 +33,17 @@ function renderFields(profile) {
 async function fillPage() {
   const button = $('#fill');
   button.disabled = true;
-  setStatus('Preenchendo…');
+  setStatus(avT('statusFilling'));
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const res = await chrome.runtime.sendMessage({ type: 'fill', tabId: tab && tab.id });
     if (!res || !res.ok) throw new Error(res && res.error);
-    if (res.count > 0) setStatus(`${res.count} campo(s) preenchido(s)`, 'ok');
-    else setStatus('Nenhum campo reconhecido. Use o botão direito no campo.');
+    if (res.count === 1) setStatus(avT('statusFilledOne'), 'ok');
+    else if (res.count > 1) setStatus(avT('statusFilledMany', [String(res.count)]), 'ok');
+    else setStatus(avT('statusNoneFound'));
   } catch (err) {
     console.warn('[Autofill Vagas]', err);
-    setStatus('Não foi possível acessar esta página (ex.: chrome:// ou Chrome Web Store).', 'error');
+    setStatus(avT('statusError'), 'error');
   } finally {
     button.disabled = false;
   }
@@ -50,10 +57,11 @@ async function saveProfile(event) {
   }
   await chrome.storage.sync.set(data);
   const saved = $('#saved');
-  saved.textContent = 'Salvo ✓';
+  saved.textContent = avT('saved');
   setTimeout(() => { saved.textContent = ''; }, 2000);
 }
 
+translatePage();
 $('#fill').addEventListener('click', fillPage);
 $('#form').addEventListener('submit', saveProfile);
 avGetProfile().then(renderFields);

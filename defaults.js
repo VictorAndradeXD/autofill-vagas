@@ -15,18 +15,26 @@ const AV_DEFAULTS = {
   sobrescrever: false,
 };
 
-/* Ordem usada no popup e no menu de botão direito. */
+/* Ordem usada no popup e no menu de botão direito. "msg" é a chave do rótulo
+ * em _locales/<idioma>/messages.json. */
 const AV_FIELDS = [
-  { key: 'nome', label: 'Nome', type: 'text', autocomplete: 'name' },
-  { key: 'email', label: 'E-mail', type: 'email', autocomplete: 'email' },
-  { key: 'telefone', label: 'Telefone', type: 'tel', autocomplete: 'tel' },
-  { key: 'linkedin', label: 'LinkedIn', type: 'url' },
-  { key: 'github', label: 'GitHub', type: 'url' },
-  { key: 'site', label: 'Site', type: 'url' },
-  { key: 'cidade', label: 'Cidade', type: 'text' },
-  { key: 'localizacao', label: 'Localização', type: 'text' },
-  { key: 'pais', label: 'País', type: 'text' },
+  { key: 'nome', msg: 'fieldNome', type: 'text', autocomplete: 'name' },
+  { key: 'email', msg: 'fieldEmail', type: 'email', autocomplete: 'email' },
+  { key: 'telefone', msg: 'fieldTelefone', type: 'tel', autocomplete: 'tel' },
+  { key: 'linkedin', msg: 'fieldLinkedin', type: 'url' },
+  { key: 'github', msg: 'fieldGithub', type: 'url' },
+  { key: 'site', msg: 'fieldSite', type: 'url' },
+  { key: 'cidade', msg: 'fieldCidade', type: 'text' },
+  { key: 'localizacao', msg: 'fieldLocalizacao', type: 'text' },
+  { key: 'pais', msg: 'fieldPais', type: 'text' },
 ];
+
+/* Texto traduzido para o idioma do Chrome (cai no default_locale do manifest
+ * quando o idioma não tem tradução). Na falta da chave, devolve a própria chave
+ * para o erro ficar visível em vez de um texto vazio. */
+function avT(key, substitutions) {
+  return chrome.i18n.getMessage(key, substitutions) || key;
+}
 
 /* Perfil efetivo: o que foi salvo no chrome.storage.sync; o que faltar vem de
  * profile.local.json (se existir) e, por último, de AV_DEFAULTS. */

@@ -130,25 +130,25 @@
 <body>
   <h1><img src="icons/icon32.png" alt="">Autofill Vagas</h1>
 
-  <button id="fill" type="button">Preencher esta página</button>
+  <button id="fill" type="button" data-i18n="fillPage"></button>
   <p id="status" role="status" aria-live="polite"></p>
 
   <details id="profile">
-    <summary>Meus dados</summary>
+    <summary data-i18n="profileTitle"></summary>
     <form id="form">
       <div id="fields"></div>
       <label class="check">
         <input type="checkbox" id="sobrescrever">
-        Sobrescrever campos já preenchidos
+        <span data-i18n="overwrite"></span>
       </label>
       <div class="actions">
-        <button id="save" type="submit">Salvar</button>
+        <button id="save" type="submit" data-i18n="save"></button>
         <span id="saved" role="status" aria-live="polite"></span>
       </div>
     </form>
   </details>
 
-  <p class="hint">Atalho: <kbd>Alt+Shift+F</kbd> · Botão direito num campo → Autofill Vagas</p>
+  <p class="hint"><span data-i18n="hintShortcut"></span> <kbd>Alt+Shift+F</kbd> · <span data-i18n="hintRightClick"></span></p>
 
   <script src="defaults.js"></script>
   <script src="popup.js"></script>

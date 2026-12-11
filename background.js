@@ -6,19 +6,23 @@ const MENU_PREFIX = 'insert:';
 const BADGE_MS = 4000;
 const badgeTimers = new Map();
 
-chrome.runtime.onInstalled.addListener(() => {
+/* Recriado também ao abrir o Chrome: os títulos seguem o idioma do navegador,
+ * que pode ter mudado desde a instalação. */
+function buildContextMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: MENU_ROOT, title: 'Autofill Vagas', contexts: ['editable'] });
     for (const field of AV_FIELDS) {
       chrome.contextMenus.create({
         id: MENU_PREFIX + field.key,
         parentId: MENU_ROOT,
-        title: `Inserir ${field.label}`,
+        title: avT('menuInsert', [avT(field.msg)]),
         contexts: ['editable'],
       });
     }
   });
-});
+}
+chrome.runtime.onInstalled.addListener(buildContextMenus);
+chrome.runtime.onStartup.addListener(buildContextMenus);
 
 async function flashBadge(tabId, text, color) {
   clearTimeout(badgeTimers.get(tabId));

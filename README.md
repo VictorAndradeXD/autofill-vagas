@@ -35,6 +35,12 @@ Esta extensão resolve esses três problemas.
 
 Os campos preenchidos ganham um contorno verde por 2,5 s. O ícone da extensão mostra quantos campos foram preenchidos, somando todos os frames.
 
+### Idiomas
+
+A interface (popup, menu de botão direito e descrição) aparece em **português** ou **inglês**, conforme o idioma do Chrome, via [`chrome.i18n`](https://developer.chrome.com/docs/extensions/reference/api/i18n). Em qualquer outro idioma, ela aparece em inglês. Os textos ficam em [`_locales`](_locales): para adicionar um idioma, copie `_locales/en/messages.json` para `_locales/<código>/messages.json` e traduza os campos `message`.
+
+O reconhecimento dos campos não depende do idioma do Chrome: formulários em português e em inglês são preenchidos nos dois casos.
+
 ## Instalação
 
 > **Chrome Web Store:** em breve. O link aparece aqui assim que a extensão for aprovada.
@@ -122,8 +128,8 @@ npm run test:e2e   # ponta a ponta num Chromium/Chrome real (headless)
   - um no estilo Gupy, em português, só com placeholder;
   - um com "Nome da empresa" e outros campos de terceiros, que **não** podem ser preenchidos.
 
-  Também cobrem a opção de sobrescrever, a compatibilidade com o React (*value tracker*), o *shadow DOM* e a inserção pelo menu de contexto.
-- **Ponta a ponta.** O teste abre um Chromium headless e carrega a extensão pelo DevTools Protocol (`Extensions.loadUnpacked`). A página de teste tem o formulário Gupy no topo e o Greenhouse num **iframe de outra origem**. O teste confere os dois frames, o badge e a inserção pelo menu de contexto.
+  Também cobrem a opção de sobrescrever, a compatibilidade com o React (*value tracker*), o *shadow DOM* e a inserção pelo menu de contexto. Um teste à parte confere se as traduções em `_locales` têm as mesmas chaves e se toda chave usada no código existe.
+- **Ponta a ponta.** O teste abre um Chromium headless e carrega a extensão pelo DevTools Protocol (`Extensions.loadUnpacked`). A página de teste tem o formulário Gupy no topo e o Greenhouse num **iframe de outra origem**. O teste confere os dois frames, o badge, a inserção pelo menu de contexto e se o popup aparece traduzido no idioma do Chrome (rode com `LANGUAGE=pt_BR` ou `LANGUAGE=en` para escolher).
 
 O CI roda as duas suítes no GitHub Actions a cada push.
 
@@ -135,6 +141,7 @@ background.js         service worker: popup, atalho, menu de contexto, badge
 fill.js               funções injetadas na página (autocontidas)
 defaults.js           perfil padrão, lista de campos, leitura do perfil
 popup.html / .js      interface
+_locales/             textos da interface em pt_BR e en (chrome.i18n)
 profile.example.json  modelo para profile.local.json (opcional, fora do git)
 PRIVACY.md            política de privacidade (exigida pela Chrome Web Store)
 store/                imagens e textos da página da Chrome Web Store
