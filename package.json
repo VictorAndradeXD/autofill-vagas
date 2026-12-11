@@ -1,0 +1,19 @@
+{
+  "name": "autofill-vagas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extensão do Chrome (Manifest V3) que preenche formulários de candidatura a vagas com os seus dados, localmente.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "icons": "node scripts/make-icons.js",
+    "zip": "zip -r autofill-vagas.zip manifest.json background.js fill.js defaults.js popup.html popup.js icons",
+    "test:e2e": "node test/e2e.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "jsdom": "^31.2.0"
+  }
+}

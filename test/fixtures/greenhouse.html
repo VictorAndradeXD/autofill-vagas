@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Apply — Software Engineer (Greenhouse-style)</title></head>
+<body>
+  <!-- Formulário no estilo Greenhouse: labels em inglês, First/Last Name separados,
+       name="job_application[...]" e perguntas customizadas com ids genéricos. -->
+  <form id="application_form">
+    <div class="field">
+      <label for="first_name">First Name <span class="asterisk">*</span></label>
+      <input type="text" id="first_name" name="job_application[first_name]">
+    </div>
+    <div class="field">
+      <label for="last_name">Last Name <span class="asterisk">*</span></label>
+      <input type="text" id="last_name" name="job_application[last_name]">
+    </div>
+    <div class="field">
+      <label for="email">Email <span class="asterisk">*</span></label>
+      <input type="text" id="email" name="job_application[email]">
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" name="job_application[phone]">
+    </div>
+    <div class="field">
+      <label for="job_application_location">Location (City)</label>
+      <input type="text" id="job_application_location" name="job_application[location]" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" name="job_application[country]">
+        <option value="">Please select</option>
+        <option value="AR">Argentina</option>
+        <option value="BR">Brazil</option>
+        <option value="CA">Canada</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="resume">Resume/CV</label>
+      <input type="file" id="resume" name="job_application[resume]">
+    </div>
+
+    <div class="field">
+      <label for="job_application_answers_attributes_0_text_value">LinkedIn Profile</label>
+      <input type="text" id="job_application_answers_attributes_0_text_value" name="job_application[answers_attributes][0][text_value]">
+    </div>
+    <div class="field">
+      <label for="job_application_answers_attributes_1_text_value">GitHub</label>
+      <input type="text" id="job_application_answers_attributes_1_text_value" name="job_application[answers_attributes][1][text_value]" placeholder="https://github.com/username">
+    </div>
+    <div class="field">
+      <label for="job_application_answers_attributes_2_text_value">Website</label>
+      <input type="text" id="job_application_answers_attributes_2_text_value" name="job_application[answers_attributes][2][text_value]">
+    </div>
+    <div class="field">
+      <label for="job_application_answers_attributes_3_text_value">How did you hear about this job?</label>
+      <input type="text" id="job_application_answers_attributes_3_text_value" name="job_application[answers_attributes][3][text_value]">
+    </div>
+    <div class="field">
+      <label for="job_application_answers_attributes_4_text_value">Why do you want to work here?</label>
+      <textarea id="job_application_answers_attributes_4_text_value" name="job_application[answers_attributes][4][text_value]"></textarea>
+    </div>
+    <div class="field">
+      <label for="job_application_answers_attributes_5_text_value">Current company</label>
+      <input type="text" id="job_application_answers_attributes_5_text_value" name="job_application[answers_attributes][5][text_value]">
+    </div>
+    <div class="field">
+      <label for="job_application_answers_attributes_6_text_value">Years of experience</label>
+      <input type="number" id="job_application_answers_attributes_6_text_value" name="job_application[answers_attributes][6][text_value]">
+    </div>
+
+    <!-- Campos que não devem ser tocados: ocultos, desabilitados, somente leitura. -->
+    <input type="hidden" name="job_application[email_hidden]" value="">
+    <div class="field" style="display:none">
+      <label for="phone_old">Phone (legacy)</label>
+      <input type="text" id="phone_old" name="phone_old">
+    </div>
+    <div class="field">
+      <label for="email_confirm">Email (locked)</label>
+      <input type="email" id="email_confirm" disabled>
+    </div>
+    <div class="field">
+      <label for="city_ro">City</label>
+      <input type="text" id="city_ro" readonly>
+    </div>
+
+    <input type="submit" value="Submit Application">
+  </form>
+</body>
+</html>

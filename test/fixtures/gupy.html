@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Candidatura — Desenvolvedor(a) (estilo Gupy)</title></head>
+<body>
+  <!-- Formulário no estilo Gupy: tudo em português, sem <label>, só placeholder,
+       ids gerados pelo framework. Alguns campos dependem do texto do contêiner. -->
+  <form class="candidate-form">
+    <div class="sc-field"><input id="input-1" class="sc-input" placeholder="Nome completo*"></div>
+    <div class="sc-field"><input id="input-2" class="sc-input" placeholder="E-mail*"></div>
+    <div class="sc-field"><input id="input-3" class="sc-input" placeholder="Telefone celular (WhatsApp)"></div>
+    <div class="sc-field"><input id="input-4" class="sc-input" placeholder="Cidade"></div>
+    <div class="sc-field"><input id="input-5" class="sc-input" placeholder="https://www.linkedin.com/in/seu-usuario"></div>
+    <div class="sc-field"><input id="input-6" class="sc-input" placeholder="Portfólio ou site pessoal"></div>
+    <div class="sc-field"><input id="input-7" class="sc-input" placeholder="Seu GitHub"></div>
+
+    <!-- Sem placeholder nem label: o texto vem do contêiner pai. -->
+    <div class="sc-group">
+      <span class="sc-caption">Onde você mora? (localização)</span>
+      <div class="sc-wrap"><input id="input-8" class="sc-input"></div>
+    </div>
+    <div class="sc-group">
+      <p class="sc-caption">País</p>
+      <select id="select-1">
+        <option value="">Selecione</option>
+        <option value="ar">Argentina</option>
+        <option value="br">Brasil</option>
+        <option value="pt">Portugal</option>
+      </select>
+    </div>
+
+    <!-- Ignorados por tipo ou por não serem reconhecidos. -->
+    <div class="sc-field"><input id="input-9" class="sc-input" placeholder="CPF"></div>
+    <div class="sc-field"><input id="input-10" type="date" placeholder="Data de nascimento"></div>
+    <div class="sc-field"><input id="input-11" type="number" placeholder="Pretensão salarial"></div>
+    <div class="sc-field"><input id="input-12" type="password" placeholder="Crie uma senha"></div>
+    <div class="sc-field"><input id="input-13" class="sc-input" placeholder="Nome da mãe"></div>
+    <div class="sc-field"><textarea id="textarea-1" placeholder="Conte um pouco sobre você"></textarea></div>
+  </form>
+</body>
+</html>

@@ -1,0 +1,26 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Valida o manifest e a sintaxe dos scripts
+        run: |
+          node -e 'JSON.parse(require("fs").readFileSync("manifest.json"))'
+          for f in background.js fill.js defaults.js popup.js; do node --check "$f"; done
+      - name: Unitários (jsdom)
+        run: npm test
+      - name: Ponta a ponta (Chrome headless)
+        run: npm run test:e2e
+        env:
+          CHROME_PATH: google-chrome

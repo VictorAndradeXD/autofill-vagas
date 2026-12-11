@@ -1,0 +1,4 @@
+node_modules/
+# seus dados pessoais: copie de profile.example.json
+profile.local.json
+*.zip

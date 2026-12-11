@@ -1,0 +1,12 @@
+{
+  "nome": "Maria Clara Souza Lima",
+  "email": "maria.clara@example.com",
+  "telefone": "+55 11 91234-5678",
+  "linkedin": "https://www.linkedin.com/in/maria-clara-exemplo",
+  "github": "https://github.com/mariaclara-exemplo",
+  "site": "https://mariaclara.dev",
+  "cidade": "São Paulo",
+  "localizacao": "São Paulo, SP, Brasil",
+  "pais": "Brasil",
+  "sobrescrever": false
+}
