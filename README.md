@@ -37,15 +37,26 @@ Os campos preenchidos ganham um contorno verde por 2,5 s. O ícone da extensão 
 
 ## Instalação
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/VictorAndradeXD/autofill-vagas.git
-   ```
-2. Abra `chrome://extensions` e ative o **Modo do desenvolvedor**, no canto superior direito.
-3. Clique em **Carregar sem compactação** e selecione a pasta `autofill-vagas`.
-4. Fixe a extensão na barra, abra o popup, preencha **Meus dados** e clique em **Salvar**.
+> **Chrome Web Store:** em breve. O link aparece aqui assim que a extensão for aprovada.
 
-Os dados ficam em `chrome.storage.sync` e acompanham você em todos os Chromes logados na mesma conta.
+Enquanto isso, a instalação manual leva uns 2 minutos e não exige saber programar:
+
+1. **Baixe a extensão.** Nesta página, clique no botão verde **Code → Download ZIP** (ou [baixe direto](https://github.com/VictorAndradeXD/autofill-vagas/archive/refs/heads/main.zip)) e descompacte o arquivo.
+2. **Abra a página de extensões.** Digite `chrome://extensions` na barra de endereço e ative o **Modo do desenvolvedor**, no canto superior direito.
+3. **Carregue a pasta.** Clique em **Carregar sem compactação** e escolha a pasta descompactada, a que tem o arquivo `manifest.json` dentro.
+4. **Cadastre seus dados.** Clique no ícone de quebra-cabeça da barra e fixe o **Autofill Vagas**. Depois abra o popup, preencha **Meus dados** e clique em **Salvar**.
+
+Pronto: abra uma vaga e clique em **Preencher esta página**, ou use <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>.
+
+> Não apague nem mova a pasta depois de instalar, porque o Chrome carrega a extensão direto dela. Para atualizar, baixe de novo, substitua a pasta e clique em ↻ no card da extensão em `chrome://extensions`.
+
+Os dados ficam em `chrome.storage.sync` e acompanham você em todos os Chromes logados na mesma conta. Nada é enviado para servidor nenhum: veja a [política de privacidade](PRIVACY.md).
+
+Para desenvolver, clone com git:
+
+```bash
+git clone https://github.com/VictorAndradeXD/autofill-vagas.git
+```
 
 > **Opcional:** para já vir com os seus dados ao instalar, copie `profile.example.json` para `profile.local.json` e edite. Esse arquivo está no `.gitignore` e serve só de valor padrão. O que você salva no popup sempre tem prioridade.
 
@@ -125,13 +136,15 @@ fill.js               funções injetadas na página (autocontidas)
 defaults.js           perfil padrão, lista de campos, leitura do perfil
 popup.html / .js      interface
 profile.example.json  modelo para profile.local.json (opcional, fora do git)
+PRIVACY.md            política de privacidade (exigida pela Chrome Web Store)
+store/                imagens e textos da página da Chrome Web Store
 icons/                ícones gerados por scripts/make-icons.js (Node puro, sem libs)
 test/                 testes unitários (jsdom), e2e (Chromium) e formulários de exemplo
 ```
 
 ## Privacidade
 
-Nenhum dado sai do seu navegador. A extensão não faz requisições de rede. A permissão `<all_urls>` existe só para injetar o preenchimento nas páginas e iframes de qualquer site de vagas, e a injeção só acontece quando você aciona a extensão.
+Nenhum dado sai do seu navegador. A extensão não faz requisições de rede. A permissão `<all_urls>` existe só para injetar o preenchimento nas páginas e iframes de qualquer site de vagas, e a injeção só acontece quando você aciona a extensão. Detalhes na [política de privacidade](PRIVACY.md).
 
 ## Licença
 
